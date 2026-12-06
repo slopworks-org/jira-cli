@@ -5,12 +5,12 @@
   "license": "AGPL-3.0-or-later",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/The-Fisher-Slopworks-Co/jira-cli.git"
+    "url": "git+https://github.com/slopworks-org/jira-cli.git"
   },
   "bugs": {
-    "url": "https://github.com/The-Fisher-Slopworks-Co/jira-cli/issues"
+    "url": "https://github.com/slopworks-org/jira-cli/issues"
   },
-  "homepage": "https://github.com/The-Fisher-Slopworks-Co/jira-cli#readme",
+  "homepage": "https://github.com/slopworks-org/jira-cli#readme",
   "keywords": [
     "jira",
     "jira-server",
@@ -47,8 +47,7 @@
     "format": "prettier --write \"src/**/*.ts\" \"*.ts\"",
     "format:check": "prettier --check \"src/**/*.ts\" \"*.ts\"",
     "knip": "knip",
-    "reuse": "uvx reuse lint",
-    "check": "bun run typecheck && bun run lint && bun run format:check && bun run knip && bun run reuse && bun run test",
+    "check": "bun run typecheck && bun run lint && bun run format:check && bun run knip && bun run test",
     "prepare": "lefthook install"
   },
   "dependencies": {

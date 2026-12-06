@@ -2,9 +2,9 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-# The `bun run check` gate minus REUSE (reuse.yml runs that on its own), defined once and
-# called by both CI (pull requests) and Release (version tags), so a tag is
-# published only after the same gate a PR ran.
+# The `bun run check` gate, defined once and called by both CI (pull requests
+# and pushes to main) and Release (version tags), so a tag is published only
+# after the same gate a PR ran.
 #
 # Called with a local path, so a PR is gated by its own version of this file.
 name: Check

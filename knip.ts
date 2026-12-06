@@ -12,8 +12,6 @@ const config: KnipConfig = {
     "src/**/*.test.ts",
   ],
   project: ["src/**/*.ts", "*.ts"],
-  // `uv` is a machine prerequisite (README → Development), not an npm package.
-  ignoreBinaries: ["uvx"],
 };
 
 export default config;

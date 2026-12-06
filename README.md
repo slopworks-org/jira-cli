@@ -49,11 +49,9 @@ tell "try again later" from "no such issue".
 
 ## Development
 
-Needs [uv](https://docs.astral.sh/uv/) as well, for the REUSE check.
-
 ```sh
 bun install       # also installs the pre-commit hook
-bun run check     # typecheck, lint, format, unused code, REUSE, tests
+bun run check     # typecheck, lint, format, unused code, tests
 bun run build
 ```
 
