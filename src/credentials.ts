@@ -24,18 +24,17 @@ export interface CredentialStore {
   save(creds: JiraCredentials): Promise<boolean>;
 }
 
-// The project's tsconfig scopes global types to node + react (no bun-types), so
-// we declare just the slice of `Bun.secrets` we call rather than pull in the
+/** Subset of `Bun.secrets` used here, injectable so tests can simulate failures. */
+export interface SecretBackend {
+  get(options: { service: string; name: string }): Promise<string | null>;
+  set(options: { service: string; name: string; value: string }): Promise<void>;
+}
+
+// The project's tsconfig scopes global types to node (no bun-types), so we
+// declare just the slice of `Bun.secrets` we call rather than pull in the
 // whole Bun global. This `declare` is module-scoped and never leaks past here.
 declare const Bun: {
-  secrets: {
-    get(options: { service: string; name: string }): Promise<string | null>;
-    set(options: {
-      service: string;
-      name: string;
-      value: string;
-    }): Promise<void>;
-  };
+  secrets: SecretBackend;
 };
 
 /** Service + account under which the single Jira credential set is stored. */
@@ -66,8 +65,10 @@ export function parseCredentials(raw: string | null): JiraCredentials | null {
   return null;
 }
 
-/** Build the real keychain-backed {@link CredentialStore}. */
-export function makeCredentialStore(): CredentialStore {
+/** Build the keychain-backed {@link CredentialStore}. */
+export function makeCredentialStore(
+  secrets: SecretBackend = Bun.secrets,
+): CredentialStore {
   return {
     async load() {
       // `Bun.secrets.get` throws (rather than returning null) when no Secret
@@ -76,7 +77,7 @@ export function makeCredentialStore(): CredentialStore {
       // an interactive login instead of crashing.
       try {
         return parseCredentials(
-          await Bun.secrets.get({ service: SERVICE, name: ACCOUNT }),
+          await secrets.get({ service: SERVICE, name: ACCOUNT }),
         );
       } catch {
         return null;
@@ -84,7 +85,7 @@ export function makeCredentialStore(): CredentialStore {
     },
     async save(creds) {
       try {
-        await Bun.secrets.set({
+        await secrets.set({
           service: SERVICE,
           name: ACCOUNT,
           value: JSON.stringify(creds),

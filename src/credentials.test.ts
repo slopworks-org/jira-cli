@@ -5,7 +5,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { parseCredentials } from "./credentials.js";
+import { makeCredentialStore, parseCredentials } from "./credentials.js";
 
 test("parseCredentials rejects absent or malformed input", () => {
   assert.equal(parseCredentials(null), null);
@@ -39,4 +39,41 @@ test("parseCredentials returns the triple for a valid entry, ignoring extras", (
     username: "alice",
     password: "secret",
   });
+});
+
+test("makeCredentialStore reads back saved credentials", async () => {
+  let saved: string | null = null;
+  const store = makeCredentialStore({
+    get: async () => saved,
+    set: async ({ value }) => {
+      saved = value;
+    },
+  });
+  const creds = {
+    baseUrl: "https://jira.test",
+    username: "alice",
+    password: "secret",
+  };
+  assert.equal(await store.save(creds), true);
+  assert.deepEqual(await store.load(), creds);
+});
+
+test("makeCredentialStore degrades gracefully when the keyring throws", async () => {
+  const store = makeCredentialStore({
+    get: async () => {
+      throw new Error("no secret service");
+    },
+    set: async () => {
+      throw new Error("keyring locked");
+    },
+  });
+  assert.equal(await store.load(), null);
+  assert.equal(
+    await store.save({
+      baseUrl: "https://jira.test",
+      username: "alice",
+      password: "secret",
+    }),
+    false,
+  );
 });
