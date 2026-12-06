@@ -42,10 +42,10 @@
     "dev": "bun run src/cli.ts",
     "prepublishOnly": "bun run clean && bun run build",
     "test": "bun test",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "bun check --no-script",
     "lint": "oxlint",
-    "format": "prettier --write \"src/**/*.ts\" \"*.ts\"",
-    "format:check": "prettier --check \"src/**/*.ts\" \"*.ts\"",
+    "format": "bun fmt",
+    "format:check": "bun fmt --check",
     "knip": "knip",
     "check": "bun run typecheck && bun run lint && bun run format:check && bun run knip && bun run test",
     "prepare": "lefthook install"
@@ -58,7 +58,6 @@
     "knip": "^6.32.2",
     "lefthook": "^2.1.10",
     "oxlint": "^1.80.0",
-    "prettier": "^3.9.6",
     "typescript": "^7.0.2"
   }
 }

@@ -12,6 +12,9 @@ const config: KnipConfig = {
     "src/**/*.test.ts",
   ],
   project: ["src/**/*.ts", "*.ts"],
+  // Knip 6.32 does not list Bun 1.4's built-in `fmt` subcommand in its bun
+  // resolver yet, so `bun fmt` is misread as an unlisted binary.
+  ignoreBinaries: ["fmt"],
 };
 
 export default config;
