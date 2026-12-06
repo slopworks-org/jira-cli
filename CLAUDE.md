@@ -9,33 +9,27 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 ```sh
 bun install          # also installs the lefthook pre-commit hook
-bun run check        # the whole gate: typecheck, lint, format:check, knip, reuse, test
+bun run check        # the whole gate: typecheck, lint, format:check, knip, test
 bun test             # the node:test API, run by bun test
 bun run typecheck    # tsc --noEmit, covers the tests too
 bun run lint         # oxlint
 bun run format       # prettier --write; format:check only verifies
 bun run knip         # unused files, exports and dependencies
-bun run reuse        # uvx reuse lint; needs uv installed
 bun run build        # tsc -p tsconfig.build.json → dist/
 bun run dev -- help  # run from source
 ```
 
-CI runs the same gate (minus REUSE, which has its own workflow) plus
-`bun run build`, and a version tag publishes only after it passes.
+CI runs the same gate plus `bun run build`, and a version tag publishes only
+after it passes.
 
 ## Definition of done
 
-- **Issues and pull requests are written in English** — title and body, whatever language the task was discussed in.
-- **Never commit to main.** Every task starts on a fresh branch off `origin/main`, named `<type>/<short-task>` — `fix/`, `feat/`, `refactor/`, `chore/`.
-- **One task = one branch = one PR.** Past ~300 changed lines, split it into several PRs. `.github/workflows/pr-size.yml` labels every PR `size:XS`…`size:XXL`; **`size:XL` or `size:XXL` means split the PR**, not "explain why it is large".
-- **PR title is the squash commit subject:** conventional commit with a scope, enforced by `.github/workflows/pr-title.yml`.
-  - Type: `feat` `fix` `refactor` `chore` `docs` `test` `ci` `perf` `revert`.
-  - Scope (required): an area of `src/` — `cli` `credentials` `download` `issue` `jira` `login` `prompt` `search` `session` — or `deps` `github` `release`. A new area means adding it to the `scopes:` list in that workflow.
-  - Subject: lowercase start, imperative, no trailing period.
-  - The body describes this PR alone, following the PR template.
-- **No AI attribution.** No `Assisted-by:` / `Co-Authored-By: <LLM>` trailers, no agent as commit author or committer, and no "Generated with/by …" lines or agent-platform links in PR bodies. The PR body becomes the squash commit body, so the PR title workflow checks the title, the body and every commit of the PR.
+- **Everything in the repo is written in English** — code, comments, docs, commit messages, issues and PRs (title and body), whatever language the task was discussed in. The only exception is localization: translations into other languages.
+- **Branching:** once the repo is on GitHub (`origin` remote exists), never commit to `main` or merge locally — start each task on a fresh branch off `origin/main` named `<type>/<short-task>` (`fix/`, `feat/`, `refactor/`, `chore/`) and squash-merge on GitHub. Before the repo is on GitHub, commit straight to `main`, one logical conventional commit at a time.
+- **One cohesive change = one branch = one PR.** Ship a complete feature in one PR rather than splitting by line count, but keep unrelated refactors or separate tasks in separate PRs.
+- **PR title is the squash commit subject:** conventional commit with a required scope, enforced by `.github/workflows/pr-title.yml` (`feat`, `fix`, `refactor`, `chore`, `docs`, `test`, `ci`, `perf`, `revert`; lowercase imperative subject, no trailing period). Add new module scopes to that workflow. The body follows the PR template and describes this PR alone.
+- **No AI attribution.** No `Assisted-by:` / `Co-Authored-By: <LLM>` trailers, no agent author/committer identities, and no "Generated with …" lines in PRs or commits.
 - **Before opening:** `bun run check` green, then open the PR and report its URL.
-- **Never merge locally.** Merging happens on GitHub, squash only.
 
 ## Architecture
 
@@ -98,8 +92,7 @@ codes. Everything under it is single-purpose:
 
 ## Compliance
 
-The repo follows the [org compliance standard](https://github.com/The-Fisher-Slopworks-Co/.github/blob/main/COMPLIANCE.md);
-`.github/workflows/reuse.yml` fails the build when `reuse lint` does.
+The repo follows the [org engineering standard](https://github.com/slopworks-org/.github/blob/main/STANDARD.md).
 
 - The license is `AGPL-3.0-or-later`, never bare `AGPL-3.0` or `AGPL-3.0-only`.
   It appears in `package.json`, the README, `REUSE.toml` and every source header.

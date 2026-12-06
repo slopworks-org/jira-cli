@@ -28,10 +28,5 @@ pre-commit:
     - name: knip
       run: bun run knip
 
-    # Whole-tree as well: `reuse lint` also catches a license text that went
-    # missing from LICENSES/, which no single staged file shows.
-    - name: reuse
-      run: bun run reuse
-
     - name: test
       run: bun run test
